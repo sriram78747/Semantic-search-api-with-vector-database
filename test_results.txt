@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.2, pluggy-1.6.0
+rootdir: /app
+plugins: anyio-4.12.1
+collected 0 items / 2 errors
+
+==================================== ERRORS ====================================
+____________ ERROR collecting tests/unit/test_embedding_service.py _____________
+ImportError while importing test module '/app/tests/unit/test_embedding_service.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_embedding_service.py:4: in <module>
+    from src.services.embedding_service import embedding_service, MLServiceUnavailableError
+E   ModuleNotFoundError: No module named 'src'
+____________ ERROR collecting tests/unit/test_vector_db_service.py _____________
+ImportError while importing test module '/app/tests/unit/test_vector_db_service.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_vector_db_service.py:3: in <module>
+    from src.services.vector_db_service import VectorDBService, VectorDBError
+E   ModuleNotFoundError: No module named 'src'
+=========================== short test summary info ============================
+ERROR tests/unit/test_embedding_service.py
+ERROR tests/unit/test_vector_db_service.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+============================== 2 errors in 0.08s ===============================

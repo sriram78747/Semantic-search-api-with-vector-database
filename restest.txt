@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.2, pluggy-1.6.0
+rootdir: /app
+plugins: anyio-4.12.1
+collected 4 items
+
+tests/unit/test_embedding_service.py EE                                  [ 50%]
+tests/unit/test_vector_db_service.py ..                                  [100%]
+
+==================================== ERRORS ====================================
+___________________ ERROR at setup of test_retry_on_failure ____________________
+
+    @pytest.fixture(autouse=True)
+    def reset_breaker():
+>       embedding_service.ml_circuit_breaker.close()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'EmbeddingService' object has no attribute 'ml_circuit_breaker'
+
+tests/unit/test_embedding_service.py:8: AttributeError
+_________________ ERROR at setup of test_circuit_breaker_opens _________________
+
+    @pytest.fixture(autouse=True)
+    def reset_breaker():
+>       embedding_service.ml_circuit_breaker.close()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'EmbeddingService' object has no attribute 'ml_circuit_breaker'
+
+tests/unit/test_embedding_service.py:8: AttributeError
+=============================== warnings summary ===============================
+src/core/config.py:4
+  /app/src/core/config.py:4: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    class Settings(BaseSettings):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/unit/test_embedding_service.py::test_retry_on_failure - Attribute...
+ERROR tests/unit/test_embedding_service.py::test_circuit_breaker_opens - Attr...
+==================== 2 passed, 1 warning, 2 errors in 0.88s ====================
